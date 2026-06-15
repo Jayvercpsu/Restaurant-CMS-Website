@@ -1,0 +1,19 @@
+{
+  "routes": [
+    {
+      "src": "^/admin/?$",
+      "dest": "/admin.html"
+    },
+    {
+      "src": "^/admin/dashboard/?$",
+      "dest": "/dashboard.html"
+    },
+    {
+      "src": "^/display/?$",
+      "dest": "/display.html"
+    },
+    {
+      "handle": "filesystem"
+    }
+  ]
+}

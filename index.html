@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luma Bistro | Restaurant Digital Signage CMS Demo</title>
+  <meta
+    name="description"
+    content="Luma Bistro is a premium restaurant website and digital signage CMS demo built with HTML, CSS, and Vanilla JavaScript."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="/js/storage.js" defer></script>
+  <script src="/js/menus.js" defer></script>
+  <script src="/js/promotions.js" defer></script>
+  <script src="/js/display.js" defer></script>
+</head>
+<body class="site-body">
+  <header class="site-header">
+    <div class="container">
+      <nav class="top-nav">
+        <a class="brand-mark" href="/" aria-label="Luma Bistro home">
+          <span class="brand-mark__eyebrow">Restaurant CMS Demo</span>
+          <span class="brand-mark__name">Luma Bistro</span>
+        </a>
+        <div class="nav-links">
+          <a href="#menu">Menu</a>
+          <a href="#promotions">Promotions</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+          <a class="button button--ghost button--small" href="/display">Live Display</a>
+          <a class="button button--primary button--small" href="/admin">Admin Login</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="hero-orb hero-orb--one"></div>
+      <div class="hero-orb hero-orb--two"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Premium dining meets digital signage</span>
+          <h1>A restaurant website and LED menu board your team can update in minutes.</h1>
+          <p>
+            Luma Bistro blends polished restaurant branding with a simple CMS for menus, promotions,
+            advertisements, and screen scheduling. Everything runs client-side for a fast Vercel-ready
+            demo experience.
+          </p>
+          <div class="hero-actions">
+            <a class="button button--primary" href="#menu">Explore Signature Dishes</a>
+            <a class="button button--ghost" href="/display">Launch LED Display</a>
+          </div>
+          <div class="hero-stats">
+            <article class="stat-card">
+              <strong>Live CMS</strong>
+              <span>Menus, promotions, ads, and screens update instantly from LocalStorage.</span>
+            </article>
+            <article class="stat-card">
+              <strong>4 Pages</strong>
+              <span>Public landing, admin login, dashboard, and fullscreen signage display.</span>
+            </article>
+            <article class="stat-card">
+              <strong>100% Static</strong>
+              <span>Pure HTML, CSS, and Vanilla JavaScript with no backend dependencies.</span>
+            </article>
+          </div>
+        </div>
+        <div class="hero-stage glass-card" id="hero-menu-highlight">
+          <div class="hero-stage__topline">
+            <span>Chef Spotlight</span>
+            <span>Synced from CMS</span>
+          </div>
+          <div class="hero-stage__body">
+            <p>Loading today&apos;s featured dish...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Featured Menu</span>
+            <h2>Signature plates designed for a memorable service.</h2>
+          </div>
+          <a class="section-link" href="/admin/dashboard">Manage Menu</a>
+        </div>
+        <div class="card-grid" id="featured-menu-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--warm" id="promotions">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Promotions</span>
+            <h2>Campaign-ready offers your front-of-house team can spotlight instantly.</h2>
+          </div>
+          <a class="section-link" href="/admin/dashboard">Update Promotions</a>
+        </div>
+        <div class="promo-grid" id="landing-promotions-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="display-preview">
+      <div class="container live-preview-layout">
+        <div class="section-copy">
+          <span class="eyebrow">Live Display Preview</span>
+          <h2>Preview the LED feed exactly as guests would see it on your restaurant screens.</h2>
+          <p>
+            The signage player auto-rotates every five seconds, supports image and video media, and
+            can be assigned to different restaurant screens from the admin dashboard.
+          </p>
+          <div class="action-row">
+            <a class="button button--primary" href="/display">Open Fullscreen Display</a>
+            <a class="button button--ghost" href="/admin">Sign In to CMS</a>
+          </div>
+        </div>
+        <div class="display-preview-shell glass-card">
+          <div class="display-preview-shell__topline">
+            <span>LED Feed</span>
+            <span>Auto-rotating every 5s</span>
+          </div>
+          <div class="display-preview-stage" id="display-preview-stage"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--about" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">About Us</span>
+            <h2>Built for modern hospitality teams that care about atmosphere and speed.</h2>
+          </div>
+        </div>
+        <div class="about-grid">
+          <article class="glass-card info-card">
+            <h3>Luxury-first branding</h3>
+            <p>
+              Warm gold tones, rich editorial typography, and layered glass panels deliver a polished
+              premium-restaurant presentation across web and display surfaces.
+            </p>
+          </article>
+          <article class="glass-card info-card">
+            <h3>Operations-friendly CMS</h3>
+            <p>
+              Managers can upload menu images, publish limited-time offers, schedule ad loops, and
+              assign content to screens without any backend setup.
+            </p>
+          </article>
+          <article class="glass-card info-card">
+            <h3>Demo-ready on Vercel</h3>
+            <p>
+              The entire experience is static-hosting friendly, making it easy to deploy, demo, and
+              customize for prospective restaurant clients.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-layout">
+        <article class="glass-card contact-card">
+          <span class="eyebrow">Contact</span>
+          <h2>Bring this concept into your next client presentation.</h2>
+          <div class="contact-details">
+            <div>
+              <strong>Visit</strong>
+              <p>18 Ember Lane, Bonifacio Global City, Taguig</p>
+            </div>
+            <div>
+              <strong>Call</strong>
+              <p><a href="tel:+63281234567">+63 2 8123 4567</a></p>
+            </div>
+            <div>
+              <strong>Email</strong>
+              <p><a href="mailto:hello@lumabistro.demo">hello@lumabistro.demo</a></p>
+            </div>
+            <div>
+              <strong>Hours</strong>
+              <p>Mon-Sun | 11:00 AM to 11:00 PM</p>
+            </div>
+          </div>
+        </article>
+        <article class="glass-card contact-card contact-card--highlight">
+          <span class="eyebrow">Call To Action</span>
+          <h3>Need to update your screens right now?</h3>
+          <p>
+            Jump into the demo CMS, adjust content, then open the display page to show how quickly the
+            digital signage updates.
+          </p>
+          <div class="action-stack">
+            <a class="button button--primary" href="/admin/dashboard">Open Admin Dashboard</a>
+            <a class="button button--ghost" href="/display">Preview LED Display</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <div>
+        <span class="brand-mark__name">Luma Bistro</span>
+        <p>Restaurant digital signage CMS demo for static Vercel deployment.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/admin">Admin</a>
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/display">Display</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

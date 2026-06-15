@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LED Display | Luma Bistro CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="/js/storage.js" defer></script>
+  <script src="/js/display.js" defer></script>
+</head>
+<body class="display-body">
+  <div class="display-shell">
+    <div class="display-screen">
+      <header class="display-toolbar">
+        <a class="display-toolbar__brand" href="/">Luma Bistro</a>
+        <div class="display-toolbar__meta">
+          <span id="display-screen-title">Main Dining LED</span>
+          <span id="display-time">00:00</span>
+        </div>
+      </header>
+
+      <div class="display-stage" id="display-stage"></div>
+
+      <footer class="display-footer">
+        <div class="display-footer__copy">
+          Crafted dining, signature cocktails, and a seamless digital-first guest experience.
+        </div>
+        <div class="display-progress-track">
+          <span class="display-progress-bar" id="display-progress"></span>
+        </div>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

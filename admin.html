@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login | Luma Bistro CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/admin.css" />
+  <script src="/js/storage.js" defer></script>
+  <script src="/js/auth.js" defer></script>
+</head>
+<body class="admin-login-page">
+  <div class="auth-shell">
+    <div class="auth-backdrop auth-backdrop--one"></div>
+    <div class="auth-backdrop auth-backdrop--two"></div>
+    <header class="auth-header">
+      <a class="brand-mark brand-mark--light" href="/">
+        <span class="brand-mark__eyebrow">Restaurant CMS Demo</span>
+        <span class="brand-mark__name">Luma Bistro</span>
+      </a>
+      <a class="inline-link" href="/display">Open Live Display</a>
+    </header>
+
+    <main class="auth-main">
+      <section class="auth-copy">
+        <span class="eyebrow">Admin Access</span>
+        <h1>Manage signage content from a dark, responsive dashboard.</h1>
+        <p>
+          Sign in to update menus, schedule promotional media, assign content to screens, and preview
+          the fullscreen LED display. This demo uses LocalStorage only and remembers the admin session
+          until logout.
+        </p>
+        <div class="auth-highlights">
+          <article class="mini-glass-card">
+            <strong>Content CMS</strong>
+            <span>Menus, promotions, advertisements, and screen assignments.</span>
+          </article>
+          <article class="mini-glass-card">
+            <strong>Media Uploads</strong>
+            <span>Base64 image storage, video previews, and instant render updates.</span>
+          </article>
+          <article class="mini-glass-card">
+            <strong>Client Demo Ready</strong>
+            <span>Polished UI for stakeholder walkthroughs and Vercel deployment.</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="auth-card glass-panel">
+        <div class="auth-card__header">
+          <span class="panel-label">Secure Login</span>
+          <h2>Administrator Sign In</h2>
+          <p>Use the demo credentials below to enter the CMS.</p>
+        </div>
+
+        <form id="login-form" class="auth-form" novalidate>
+          <label class="field">
+            <span>Username</span>
+            <input id="username" name="username" type="text" autocomplete="username" required />
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+          </label>
+
+          <button class="button-solid button-solid--full" type="submit">Sign In to CMS</button>
+          <p id="login-error" class="form-feedback" role="alert" aria-live="polite"></p>
+        </form>
+
+        <div class="demo-credentials">
+          <span class="panel-label">Demo Credentials</span>
+          <strong>Username: admin</strong>
+          <strong>Password: admin</strong>
+          <p>Session persistence is handled with LocalStorage for this static demo.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,207 @@
+Create a complete Restaurant Digital Signage CMS Demo Website using HTML, CSS, and Vanilla JavaScript only.
+
+IMPORTANT: This is a client demo project deployable on Vercel.
+
+System Structure
+
+
+
+1. Public Landing Page URL: /
+
+Features:
+
+
+
+* Professional restaurant website
+
+* Hero section
+
+* Featured menu
+
+* Promotions
+
+* About Us
+
+* Contact section
+
+* Live display preview
+
+* Modern responsive design
+
+* Restaurant branding
+
+* Call-to-action buttons
+
+
+
+1. Admin Login Page URL: /admin
+
+Credentials: Username: admin Password: admin
+
+Features:
+
+
+
+* Login form
+
+* Remember session using LocalStorage
+
+* Logout functionality
+
+
+
+1. Admin Dashboard URL: /admin/dashboard
+
+Features:
+
+
+
+* Dashboard statistics
+
+* Menu management
+
+* Promotion management
+
+* Advertisement management
+
+* Screen management
+
+* Upload images
+
+* Upload videos
+
+* Edit content
+
+* Delete content
+
+* Search functionality
+
+* Responsive admin panel
+
+
+
+1. LED Display Page URL: /display
+
+Features:
+
+
+
+* Fullscreen digital signage mode
+
+* Auto slideshow
+
+* Auto rotate every 5 seconds
+
+* Large images
+
+* Video support
+
+* Restaurant logo
+
+* Promotion banners
+
+* Full HD display design
+
+Storage: Use LocalStorage only.
+
+Data Models:
+
+Menus
+
+
+
+* id
+
+* name
+
+* description
+
+* price
+
+* image
+
+Promotions
+
+
+
+* id
+
+* title
+
+* description
+
+* image
+
+Advertisements
+
+
+
+* id
+
+* title
+
+* mediaType
+
+* image/video
+
+* duration
+
+Screens
+
+
+
+* id
+
+* name
+
+* assignedContent
+
+Image Upload:
+
+
+
+* Use FileReader API
+
+* Convert image to Base64
+
+* Save in LocalStorage
+
+Video Upload:
+
+
+
+* Store video metadata
+
+* Preview support
+
+UI Requirements:
+
+
+
+* Premium restaurant design
+
+* Dark admin dashboard
+
+* Glassmorphism effects
+
+* Sidebar navigation
+
+* Animated cards
+
+* Mobile responsive
+
+* Professional SaaS appearance
+
+Project Structure:
+
+index.html admin.html dashboard.html display.html
+
+css/ style.css admin.css
+
+js/ auth.js dashboard.js menus.js promotions.js display.js storage.js
+
+Generate COMPLETE working source code for all files.
+
+No backend. No database. No frameworks. Pure HTML, CSS, and JavaScript only.
+
+Must run directly on Vercel static hosting.

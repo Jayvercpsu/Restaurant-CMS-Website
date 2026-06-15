@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Luma Bistro CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/admin.css" />
+  <script src="/js/storage.js" defer></script>
+  <script src="/js/auth.js" defer></script>
+  <script src="/js/menus.js" defer></script>
+  <script src="/js/promotions.js" defer></script>
+  <script src="/js/dashboard.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <div class="admin-shell">
+    <aside class="sidebar glass-panel" id="dashboard-sidebar">
+      <div class="sidebar-brand">
+        <a class="brand-mark brand-mark--light" href="/">
+          <span class="brand-mark__eyebrow">Restaurant CMS Demo</span>
+          <span class="brand-mark__name">Luma Bistro</span>
+        </a>
+        <p>Control menus, promotions, ad loops, and screen assignments from one place.</p>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Dashboard sections">
+        <button class="sidebar-link is-active" type="button" data-section-target="overview">Overview</button>
+        <button class="sidebar-link" type="button" data-section-target="menus">Menu Management</button>
+        <button class="sidebar-link" type="button" data-section-target="promotions">Promotion Management</button>
+        <button class="sidebar-link" type="button" data-section-target="advertisements">Advertisement Management</button>
+        <button class="sidebar-link" type="button" data-section-target="screens">Screen Management</button>
+      </nav>
+
+      <div class="sidebar-actions">
+        <a class="ghost-action" href="/">View Website</a>
+        <a class="ghost-action" href="/display" target="_blank" rel="noreferrer">Open Display</a>
+        <button class="ghost-action ghost-action--danger" type="button" data-logout>Logout</button>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="dashboard-header glass-panel">
+        <div class="dashboard-header__left">
+          <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Toggle sidebar">Menu</button>
+          <div>
+            <span class="panel-label">CMS Dashboard</span>
+            <h1>Digital Signage Control Center</h1>
+          </div>
+        </div>
+        <div class="dashboard-header__right">
+          <label class="search-field" for="global-search">
+            <span>Search content</span>
+            <input
+              id="global-search"
+              type="search"
+              placeholder="Search menus, promotions, ads, and screens"
+              autocomplete="off"
+            />
+          </label>
+          <div class="header-actions">
+            <a class="button-outline" href="/display" target="_blank" rel="noreferrer">Launch Display</a>
+            <button class="button-outline button-outline--danger" type="button" data-logout>Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="dashboard-section is-active" data-section="overview">
+        <div class="section-headline">
+          <div>
+            <span class="panel-label">Overview</span>
+            <h2>At-a-glance content health for your restaurant screens.</h2>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="metric-card glass-panel">
+            <span class="metric-label">Menu Items</span>
+            <strong id="stat-menus">0</strong>
+            <p>Signature dishes currently available on the site and display.</p>
+          </article>
+          <article class="metric-card glass-panel">
+            <span class="metric-label">Promotions</span>
+            <strong id="stat-promotions">0</strong>
+            <p>Campaign banners and limited-time offers ready for rotation.</p>
+          </article>
+          <article class="metric-card glass-panel">
+            <span class="metric-label">Advertisements</span>
+            <strong id="stat-advertisements">0</strong>
+            <p>Uploaded image and video spots for the signage playlist.</p>
+          </article>
+          <article class="metric-card glass-panel">
+            <span class="metric-label">Screens</span>
+            <strong id="stat-screens">0</strong>
+            <p>Configured display zones with assigned content feeds.</p>
+          </article>
+          <article class="metric-card glass-panel">
+            <span class="metric-label">Display Slides</span>
+            <strong id="stat-slides">0</strong>
+            <p>Total rotation-ready slides generated from current CMS content.</p>
+          </article>
+        </div>
+
+        <div class="overview-grid">
+          <article class="glass-panel overview-panel">
+            <div class="panel-topline">
+              <div>
+                <span class="panel-label">Managed Screens</span>
+                <h3>Launch a display with one click</h3>
+              </div>
+            </div>
+            <div class="overview-links" id="overview-screen-links"></div>
+          </article>
+
+          <article class="glass-panel overview-panel">
+            <div class="panel-topline">
+              <div>
+                <span class="panel-label">Recent Content</span>
+                <h3>Latest menu and campaign items</h3>
+              </div>
+            </div>
+            <div class="overview-list" id="overview-recent-content"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="dashboard-section" data-section="menus">
+        <div class="section-headline">
+          <div>
+            <span class="panel-label">Menu Management</span>
+            <h2>Upload dishes, pricing, and imagery for your website and displays.</h2>
+          </div>
+          <span class="section-count" data-menu-count>0 items</span>
+        </div>
+
+        <div class="management-grid">
+          <form class="editor-panel glass-panel" id="menu-form" novalidate>
+            <div class="panel-topline">
+              <div>
+                <span class="panel-label">Editor</span>
+                <h3>Menu Item</h3>
+              </div>
+              <button class="text-button" id="menu-form-reset" type="reset">Clear</button>
+            </div>
+
+            <input id="menu-id" type="hidden" />
+
+            <label class="field">
+              <span>Name</span>
+              <input id="menu-name" type="text" maxlength="60" required />
+            </label>
+
+            <label class="field">
+              <span>Description</span>
+              <textarea id="menu-description" rows="4" maxlength="180" required></textarea>
+            </label>
+
+            <label class="field">
+              <span>Price</span>
+              <input id="menu-price" type="number" min="0" step="0.01" required />
+            </label>
+
+            <label class="field">
+              <span>Image Upload</span>
+              <input id="menu-image" type="file" accept="image/*" />
+            </label>
+
+            <div class="media-preview media-preview--square" id="menu-image-preview">
+              <span>Menu image preview will appear here.</span>
+            </div>
+
+            <div class="form-actions">
+              <button class="button-solid" type="submit">Save Menu Item</button>
+              <button class="button-outline" type="reset">Reset</button>
+            </div>
+          </form>
+
+          <div class="collection-panel glass-panel">
+            <div class="panel-topline">
+              <div>
+                <span class="panel-label">Library</span>
+                <h3>Current Menu Items</h3>
+              </div>
+            </div>
+            <div class="content-list" id="menu-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-section" data-section="promotions">
+        <div class="section-headline">
+          <div>
+            <span class="panel-label">Promotion Management</span>
+            <h2>Highlight campaign messaging, seasonal offers, and event banners.</h2>
+          </div>
+          <span class="section-count" data-promotion-count>0 items</span>
+        </div>
+
+        <div class="management-grid">
+          <form class="editor-panel glass-panel" id="promotion-form" novalidate>
+            <div class="panel-topline">
+              <div>
+                <span class="panel-label">Editor</span>
+                <h3>Promotion</h3>
+              </div>
+              <button class="text-button" id="promotion-form-reset" type="reset">Clear</button>
+            </div>
+
+            <input id="promotion-id" type="hidden" />
+
+            <label class="field">
+              <span>Title</span>
+              <input id="promotion-title" type="text" maxlength="70" required />
+            </label>
+
+            <label class="field">
+              <span>Description</span>
+              <textarea id="promotion-description" rows="4" maxlength="200" required></textarea>
+            </label>
+
+            <label class="field">
+              <span>Image Upload</span>
+              <input id="promotion-image" type="file" accept="image/*" />
+            </label>
+
+            <div class="media-preview media-preview--wide" id="promotion-image-preview">
+              <span>Promotion artwork preview will appear here.</span>
+            </div>
+
+            <div class="form-actions">
+              <button class="button-solid" type="submit">Save Promotion</button>
+              <button class="button-outline" type="reset">Reset</button>
+            </div>
+          </form>
+
+          <div class="collection-panel glass-panel">
+            <div class="panel-topline">
+              <div>
+                <span class="panel-label">Library</span>
+                <h3>Current Promotions</h3>
+              </div>
+            </div>
+            <div class="content-list" id="promotion-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-section" data-section="advertisements">
+        <div class="section-headline">
+          <div>
+            <span class="panel-label">Advertisement Management</span>
+            <h2>Upload image or video spots with durations for the signage rotation.</h2>
+          </div>
+          <span class="section-count" data-advertisement-count>0 items</span>
+        </div>
+
+        <div class="management-grid">
+          <form class="editor-panel glass-panel" id="advertisement-form" novalidate>
+            <div class="panel-topline">
+              <div>
+                <span class="panel-label">Editor</span>
+                <h3>Advertisement</h3>
+              </div>
+              <button class="text-button" id="advertisement-form-reset" type="reset">Clear</button>
+            </div>
+
+            <input id="advertisement-id" type="hidden" />
+
+            <label class="field">
+              <span>Title</span>
+              <input id="advertisement-title" type="text" maxlength="70" required />
+            </label>
+
+            <label class="field">
+              <span>Media Type</span>
+              <select id="advertisement-media-type">
+                <option value="image">Image</option>
+                <option value="video">Video</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Duration (seconds)</span>
+              <input id="advertisement-duration" type="number" min="3" max="30" step="1" value="5" required />
+            </label>
+
+            <label class="field">
+              <span>Upload Media</span>
+              <input id="advertisement-media" type="file" accept="image/*,video/*" />
+            </label>
+
+            <div class="media-preview media-preview--wide" id="advertisement-media-preview">
+              <span>Advertisement image or video preview will appear here.</span>
+            </div>
+
+            <div class="form-actions">
+              <button class="button-solid" type="submit">Save Advertisement</button>
+              <button class="button-outline" type="reset">Reset</button>
+            </div>
+          </form>
+
+          <div class="collection-panel glass-panel">
+            <div class="panel-topline">
+              <div>
+                <span class="panel-label">Library</span>
+                <h3>Current Advertisements</h3>
+              </div>
+            </div>
+            <div class="content-list" id="advertisement-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-section" data-section="screens">
+        <div class="section-headline">
+          <div>
+            <span class="panel-label">Screen Management</span>
+            <h2>Assign the right content mix to each restaurant display zone.</h2>
+          </div>
+          <span class="section-count" data-screen-count>0 items</span>
+        </div>
+
+        <div class="management-grid">
+          <form class="editor-panel glass-panel" id="screen-form" novalidate>
+            <div class="panel-topline">
+              <div>
+                <span class="panel-label">Editor</span>
+                <h3>Screen</h3>
+              </div>
+              <button class="text-button" id="screen-form-reset" type="reset">Clear</button>
+            </div>
+
+            <input id="screen-id" type="hidden" />
+
+            <label class="field">
+              <span>Screen Name</span>
+              <input id="screen-name" type="text" maxlength="60" required />
+            </label>
+
+            <label class="field">
+              <span>Assigned Content</span>
+              <select id="screen-assigned-content"></select>
+            </label>
+
+            <div class="screen-note">
+              Choose a whole feed like menus or promotions, or point the screen to one specific content
+              item.
+            </div>
+
+            <div class="form-actions">
+              <button class="button-solid" type="submit">Save Screen</button>
+              <button class="button-outline" type="reset">Reset</button>
+            </div>
+          </form>
+
+          <div class="collection-panel glass-panel">
+            <div class="panel-topline">
+              <div>
+                <span class="panel-label">Library</span>
+                <h3>Configured Screens</h3>
+              </div>
+            </div>
+            <div class="content-list" id="screen-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="dashboard-toast" aria-live="polite"></div>
+</body>
+</html>
